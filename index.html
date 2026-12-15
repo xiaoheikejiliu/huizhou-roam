@@ -1,0 +1,249 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>惠州漫游 · 交互版</title>
+<meta name="description" content="飞越惠州西湖，在水东街下地散步，在惠州大桥上开车。看 60 秒《惠州漫游》，随时切进三维城市。">
+<meta name="theme-color" content="#0e202d">
+<link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+<link rel="modulepreload" href="./scripts/tour-W23E5ZB7.js"><link rel="modulepreload" href="./scripts/world-AOSTX4F4.js"><script>(()=>{const l=new URLSearchParams(location.search).get("mode"),d=(e,t,o="")=>{const n=document.createElement("link");n.rel=e,n.href=t,o&&(n.as=o),document.head.appendChild(n)};let i=null;const u=e=>{const t=document.getElementById("loadingLabel");t&&(!document.body.dataset.screen||document.body.dataset.screen==="loading")&&(t.textContent=e)};async function f(){if(!("DecompressionStream"in window))return null;const e=await fetch("./scene/city-af145c36df.bin");if(!e.ok)return null;const t=Number(e.headers.get("content-length"));if(!e.body||!t)return e.arrayBuffer();const o=e.body.getReader(),n=[];let r=0,c=-1;for(;;){const{done:m,value:s}=await o.read();if(m)break;n.push(s),r+=s.byteLength;const a=Math.min(100,Math.floor(100*r/t));c!==a&&u("正在加载三维街区　"+a+"%"),c=a}return new Blob(n).arrayBuffer()}window.getRegion=()=>i||(i=f().catch(()=>null)),["drive","walk","fly"].includes(l)?(d("modulepreload","./scripts/world-OAGPMIKD.js"),window.getRegion()):l!=="film"&&d("preload","./assets/shot5.webp","image"),window.tryAgain=()=>{const e=document.getElementById("loadingLabel");e.textContent="网络连接中断，请刷新重试";const t=document.getElementById("loadHome");t.style.display="inline-flex",t.textContent="刷新重试",t.onclick=()=>location.reload()}})();
+</script>
+<link rel="canonical" href="https://xiaoheikejiliu.github.io/huizhou-roam/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xiaoheikejiliu.github.io/huizhou-roam/">
+<meta property="og:title" content="惠州漫游，走进第 29 秒的水东街">
+<meta property="og:description" content="打开浏览器就能飞越西湖、沿街步行、在惠州大桥试驾。">
+<meta property="og:image" content="https://xiaoheikejiliu.github.io/huizhou-roam/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="合江楼夜景，惠州漫游">
+<meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+:root{--ink:#081217;--brass:#eec98a;--ivory:#fff9ee;--dim:#cfdbdf;--edge:clamp(18px,4vw,76px);color:var(--ivory);font:15px/1.5 "PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;background:#061322;color:var(--ivory);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
+#view{display:block;width:100vw;height:100dvh;position:fixed;inset:0;touch-action:none}
+body[data-screen=film] #view{width:min(100vw,177.777778dvh);height:min(100dvh,56.25vw);margin:auto}
+body[data-screen=film]{background:#030507}
+body[data-screen=roam] #view{cursor:grab}
+body[data-screen=roam] #view:active{cursor:grabbing}
+button,select{font:inherit;line-height:1.3;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button,select,.seg,.pill{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:0 16px;border-radius:22px;letter-spacing:.06em;transition:background .2s,color .2s,opacity .25s}
+button:hover,select:hover{background-color:#ffffff21}
+button:focus-visible,select:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+button svg,.sym{width:18px;height:18px;flex:none}
+button.primary,button.on{background:var(--ivory);color:#101b21}
+button.primary:hover,button.on:hover{background:#f6d396}
+main{position:fixed;inset:0;pointer-events:none;display:none}
+button,select,input,a{pointer-events:auto}
+#msg{display:grid;place-content:center;position:fixed;inset:0;background:#061322;text-align:center;letter-spacing:.28em;color:#efce9f;font-size:14px}
+#msg:before{content:"";border:1px solid #c9a26444;border-top-color:#e2c293;border-radius:50%;width:24px;height:24px;margin:0 auto 20px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+[data-screen] #msg{display:none}
+[data-screen=home] #home,[data-screen=film] #film,[data-screen=roam] #roam{display:block}
+#home{background:linear-gradient(90deg,rgba(3,14,21,.84),rgba(7,17,23,.55) 25%,transparent 67%),linear-gradient(0deg,rgba(0,8,14,.6),transparent 29%,transparent 70%,rgba(0,6,14,.26))}
+.ln{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{top:max(26px,env(safe-area-inset-top))}.bottom{bottom:max(26px,env(safe-area-inset-bottom))}
+.row,.seg,.pill{display:flex;gap:8px;align-items:center}
+.seg,.glass,.pill,select{background:#06141fb8;backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);border:1px solid #edf7ff35}
+.seg{padding:4px;border-radius:100px;gap:3px;min-height:0}.seg button{min-height:34px;font-size:14px}
+.glass:hover{background:#1d323cc0}
+.micro{font:500 12px/1.25 "Avenir Next",Arial,sans-serif;letter-spacing:.21em}
+#signature{display:flex;align-items:center;gap:14px}
+#signature svg{width:36px;height:42px;color:var(--brass)}
+#signature span{letter-spacing:.23em;font-size:15px}
+#hero{position:absolute;top:48.5%;left:clamp(38px,8.5vw,170px);transform:translateY(-50%);text-shadow:0 3px 22px #0002}
+.kicker{color:var(--brass);display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.28em}
+.kicker:before{content:"";height:1px;width:34px;background:currentColor}
+h1,.wordmark{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:clamp(64px,7.7vw,147px);font-weight:700;margin:.21em 0 .13em;line-height:1.3;letter-spacing:.059em}
+#english{font:500 clamp(12px,1.32vw,22px)/1.6 "Avenir Next",Arial,sans-serif;letter-spacing:.67em;margin-left:5px;color:var(--ivory)}
+#go{display:flex;gap:13px;margin-top:clamp(31px,6vh,64px);align-items:center}
+#go button{padding:0 23px;min-height:51px;border-radius:30px;font-weight:500;font-size:15px}
+#go small{font:500 11px "Avenir Next",Arial;letter-spacing:.05em;opacity:.67;margin-left:3px}
+#heroFoot{font-size:13px;letter-spacing:.12em;color:#f1f5f5da}
+#heroFoot button{font-size:12px;padding:0;opacity:.78;letter-spacing:.076em}.circle{width:42px;padding:0;height:42px;border-radius:50%}
+#film [data-ui]{pointer-events:auto;transition:opacity .24s}
+#film.idle [data-ui]{opacity:0;pointer-events:none}
+#film.idle [data-ui] *{pointer-events:none}
+#film.idle{cursor:none}
+#captions{text-align:center;position:absolute;text-shadow:0 1px 7px #000,0 2px 3px #000b;bottom:calc(50% - min(23.4vw,41.6dvh));left:0;right:0;line-height:1.56;color:white}
+#captions strong{font-size:min(2.1vw,3.74dvh);letter-spacing:.08em;font-weight:500;display:block}
+#captions em{font:400 min(1.3vw,2.31dvh) "Avenir Next",Arial;letter-spacing:.025em}
+#ending{position:absolute;inset:0;background:#03080e;display:grid;place-content:center;text-align:center;opacity:0}
+#ending .wordmark{font-size:min(7vw,12.44dvh);letter-spacing:.23em;padding-left:.23em}
+#ending .micro{color:var(--brass);letter-spacing:.49em}
+#player{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#000a);padding:44px var(--edge) 16px;display:flex;align-items:center;gap:13px}
+#progress{width:100%;flex:1;min-width:60px;accent-color:#f3d3a4;cursor:pointer;height:3px}
+#time{font:500 13px "Avenir Next",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+#filmName{font-size:13px;text-shadow:0 1px 3px #000a}
+#shotBox{background:#0006;color:white}
+#roam .ln.top{align-items:flex-start;flex-wrap:wrap}
+#hud{position:absolute;top:50%;left:50%;margin:-2px;width:4px;height:4px;background:white;box-shadow:0 0 4px #15151577;border-radius:50%}
+#moves{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;display:flex;flex-direction:column;align-items:center;gap:11px}
+#tip{font-size:13px;letter-spacing:.048em;text-shadow:0 1px 4px #000,0 0 5px #0009}
+#now{font-size:12px;letter-spacing:.09em;color:#fff1d5}
+#pad{display:none}
+dialog{background:#111e24f5;color:#fff9f0;border:1px solid #ffffff29;border-radius:19px;width:min(450px,80vw);padding:28px 31px;user-select:text}
+dialog::backdrop{background:#01090f9c;backdrop-filter:blur(6px)}
+dialog h2{margin:0;font:600 28px "Songti SC",serif}
+dialog p{line-height:1.85;font-size:14px;color:#dce0dd}
+dialog a{color:#f4d398}
+#credit{max-height:85dvh;box-sizing:border-box;overflow:auto}
+@media(pointer:coarse){#pad{display:grid;position:absolute;bottom:90px;left:var(--edge);grid-template-columns:repeat(3,42px);gap:5px}#pad button{padding:0;width:42px;touch-action:none;border-radius:14px}#tip{display:none}}
+@media(max-width:780px){
+:root{font-size:13px}#hero{left:7vw;top:59%}#hero h1{font-size:clamp(44px,11.7vw,76px)}#go button{padding:0 16px;min-height:44px;font-size:13px}
+#heroFoot{font-size:11px}#signature span{font-size:13px}#signature svg{width:29px}
+#home{background:linear-gradient(0deg,#030d15ed,transparent 85%)}
+.top{top:18px}.bottom{bottom:16px}.circle{width:37px;height:37px;min-height:37px}
+#roam button,#roam select{font-size:12px;padding:0 12px;min-height:33px}
+#roam .row{gap:4px}#roam .seg button{padding:0 10px}
+#moves{bottom:18px;max-width:100%}#tip{font-size:11px}#player{gap:5px;padding-bottom:5px}#time{font-size:11px}
+#heroFoot .micro{font-size:10px;letter-spacing:.045em}
+#captions strong{font-size:min(3vw,4dvh)}#captions em{font-size:min(1.91vw,2.5dvh)}
+}
+@media(max-width:480px){#hero{top:68%}#go small{display:none}#go{margin-top:24px}#home .top button{font-size:12px}#roam .ln.top{gap:8px}#heroFoot button{font-size:10px}.seg button{padding:0 12px}}
+@media(max-height:500px){#hero{top:50%}#hero h1{font-size:52px}#go{margin-top:14px}#heroFoot{display:none}#go button{min-height:38px}.top{top:8px}#signature{visibility:hidden}#player{padding:10px 10px 0}#tip{display:none}#pad{bottom:12px}}
+[hidden]{display:none!important}body{background:#070e15}
+#home,#film,#roam{background:none;z-index:2}
+#coverView{position:absolute;width:100%;height:100%;object-fit:cover;object-position:46% 50%;inset:0;z-index:-3}
+#home:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,10,16,.86) 0%,rgba(3,11,21,.48) 31%,transparent 66%),linear-gradient(0deg,#040c15b8,transparent 36%,transparent 72%,#01081751)}
+#hero{left:6vw;top:48%}#hero h1{font-weight:600;font-size:clamp(54px,6.6vw,136px);letter-spacing:.045em;margin:.22em 0 .11em}
+#english{font-size:clamp(12px,1.1vw,20px);letter-spacing:.71em;margin-left:3px}
+#go{margin-top:clamp(28px,5vh,52px)}#go button{font-size:15px;min-height:49px;padding:0 22px}
+#shortcuts{display:flex;gap:18px;margin-top:14px;align-items:center}
+#shortcuts button{border:0;padding:0 5px;font-size:14px;letter-spacing:.08em;color:#f7ead4}
+#shortcuts button:hover{color:#fff;background:none;text-decoration:underline;text-underline-offset:6px}
+#shortcuts i{width:1px;height:14px;background:#f5e6cc61}
+#shortcuts svg{color:#e4c89e;width:21px;height:21px}
+#placespin{display:flex;align-items:center;gap:13px;font-size:15px}
+#placespin .circle{border:1px solid #fffcf065}#placespin b{font-weight:400;letter-spacing:.12em;font-size:16px}
+#placespin small{font:12px/1.5 "Avenir Next",sans-serif;font-variant-numeric:tabular-nums;color:#ead7bc;margin-right:5px}
+#source{margin-left:auto;margin-right:18px}
+#heroFoot{letter-spacing:.02em}#source{font-size:11px!important}
+#filmVideo{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:auto}
+#film.idle{cursor:none}#view{display:none}
+[data-screen=roam] #view{display:block}
+[data-screen=loading] #msg{display:grid;background:#061420de;z-index:3}
+#progress{height:5px;min-height:17px}#filmName{background:#06141f88;padding:6px 14px;border-radius:20px}
+#roam .top{background:linear-gradient(#05122370,transparent);padding:24px var(--edge) 26px;top:0;left:0;right:0}
+#roam .seg,#roam .glass,#roam select,#roam .pill{background-color:#09141dcf;color:#eee9df}
+#roam #now{font-size:14px;letter-spacing:.025em;color:#f9ddae;font-variant-numeric:tabular-nums}
+#tip{background:linear-gradient(90deg,transparent,#05101fc9 14%,#05101fc9 86%,transparent);padding:5px 52px;white-space:pre-line}
+#speedPanel{display:none}#driveNotice{position:absolute;left:50%;transform:translateX(-50%);top:104px;background:#231811cc;color:#ffe2ba;letter-spacing:.075em;border-radius:17px;padding:6px 16px;font-size:14px}
+#turning{position:absolute;left:50%;transform:translateX(-50%);top:23px;min-height:36px;padding:0 16px;font-size:14px}
+[data-mode-now=drive] #hud{display:none}
+[data-mode-now=drive] #speedPanel{display:grid;gap:8px;justify-items:start;position:absolute;bottom:26px;left:var(--edge);text-shadow:0 2px 6px #040b0f}
+#meter{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-variant-numeric:tabular-nums;gap:12px;line-height:1.2}
+#mini{width:156px;height:156px;border-radius:50%;background:#07131dcc;border:1px solid #ffffff57}
+#assist{min-height:32px;font-size:13px}
+#assist.active{background:#ead6b4;color:#172026;text-shadow:none}#assist span{font-size:11px;color:#f5d0a0}
+#help button{min-height:36px}dialog h2{font-weight:500}
+#chapters{width:min(870px,92vw);box-sizing:border-box;max-height:91dvh;padding:24px;background:#0a161ff2;overflow:auto}
+#chapters form{display:flex;align-items:center;justify-content:space-between}
+#sections{display:grid;grid-template-columns:repeat(4,1fr);gap:19px 12px;margin-top:20px}
+#sections button{display:grid;grid-template-columns:1fr auto;justify-content:space-between;text-align:left;gap:9px 4px;padding:0 0 7px;border-radius:6px;overflow:hidden;font-size:14px}
+#sections img{grid-column:span 2;width:100%;height:auto;display:block;aspect-ratio:16/9}
+#sections small{color:var(--brass);letter-spacing:0}
+#help{width:min(520px,80vw)}#help p{line-height:1.84}#controls{display:flex;gap:4px}
+#pauseDrive{padding:0 10px;min-height:34px} #brake{display:none}
+#pad button.active{background:#fff4df;color:#111b25}
+#pad button{touch-action:none}
+#film .top{pointer-events:none}
+#player{bottom:4px;padding-bottom:4px}
+#film [data-ui]{pointer-events:auto}#film #filmTop{pointer-events:none}
+#mini{backdrop-filter:blur(10px)}
+#gear{font-weight:600;width:18px;color:#ffe4a9}
+.touch-long #pad{right:12px}
+#roam .glass:focus-visible{outline:2px solid var(--brass)}#screenErr{max-width:460px;box-sizing:border-box}
+@media(max-width:1020px){#mini{width:116px;height:116px}#speedPanel{left:12px!important}#lights button{padding:0 10px}#roam .top{padding:16px 18px 18px}#sections{grid-template-columns:repeat(3,1fr)}#tip{font-size:12px}#hero{left:5.6vw}#hero h1{font-size:7.2vw}#heroFoot .micro{display:none}#source{margin:0}#placespin{gap:9px}}
+@media(pointer:coarse),(max-width:740px){
+#pad{display:grid;bottom:max(81px,calc(env(safe-area-inset-bottom) + 76px));grid-template-columns:repeat(3,46px);gap:5px}
+#pad button{min-height:45px!important;width:46px!important;padding:0!important;font-size:17px!important;border-radius:15px}
+#tip{display:none}
+[data-mode-now=drive] #pad{display:grid;left:14px;right:14px;grid-template-columns:auto auto 1fr auto auto;grid-template-rows:auto;gap:7px;align-items:end}
+[data-mode-now=drive] #pad button{visibility:visible!important}
+[data-mode-now=drive] #pad [data-key=KeyQ],[data-mode-now=drive] #pad [data-key=KeyE]{display:none}
+[data-mode-now=drive] #pad [data-key=KeyA]{grid-column:1;grid-row:1}
+[data-mode-now=drive] #pad [data-key=KeyD]{grid-column:2;grid-row:1}
+[data-mode-now=drive] #pad [data-key=KeyS]{grid-column:4;grid-row:1}
+[data-mode-now=drive] #pad [data-key=KeyW]{grid-column:5;grid-row:1}
+[data-mode-now=drive] #pad #brake{display:flex;grid-column:3;grid-row:1;justify-self:center;width:62px!important;font-size:14px!important}
+[data-mode-now=drive] #speedPanel{top:122px;left:15px!important;bottom:auto;justify-items:center}
+#mini{width:98px;height:98px} #meter{gap:3px;font-size:11px}
+#driveNotice{top:142px;left:auto;right:16px;transform:none;font-size:12px}
+#moves{bottom:max(16px,env(safe-area-inset-bottom))}
+}
+@media(max-width:780px){#sections{grid-template-columns:repeat(2,1fr)}#chapters{padding:16px}
+#hero{top:60%;left:7vw}#hero h1{font-size:clamp(52px,12vw,83px)}
+#home:before{background:linear-gradient(0deg,#030b12ee,#030b1275 43%,transparent 76%,#030b1255)}
+#coverView{object-position:50% 23%}#go{margin-top:24px;gap:10px}#go button{font-size:14px;min-height:45px;padding:0 17px}
+#heroFoot{flex-wrap:wrap;align-items:flex-start;flex-direction:column-reverse;gap:12px}#heroFoot button{min-height:30px}#heroFoot #placespin button{min-height:36px}#heroFoot #source{font-size:10px!important}
+#roam .top{padding:13px 12px}#moves .seg{gap:1px}#roam #now{padding:0 11px;min-height:33px;font-size:12px}
+#filmTop button{padding:0 11px}#filmTop{gap:4px}#filmName{font-size:12px;text-align:center;padding:4px 6px}
+#sections button{font-size:12px}
+#shortcuts{margin-top:9px;gap:12px}#shortcuts button{font-size:12px}
+#home .ln.top{gap:6px}#home .top button{border:0;padding:0 10px;min-height:33px;font-size:12px}
+#signature{gap:7px}#signature span{font-size:12px;letter-spacing:.08em}
+#signature svg{width:26px}#home .row{gap:3px}#roam .seg button{padding:0 8px}
+#player{bottom:10px}
+}
+@media(max-width:440px){#hero{top:61%}#heroFoot #source{line-height:1.2;text-align:left;letter-spacing:.02em}#heroFoot{bottom:max(10px,env(safe-area-inset-bottom))}#home .top button[data-full]{display:none}.kicker{font-size:10px}#now{max-width:110px;white-space:nowrap}#roam .top{gap:6px}#roam .row{max-width:100%;gap:4px}#roam .row button{padding:0 9px}#roam select{width:104px}#shortcuts svg{width:16px}#moves .seg{padding:2px}#heroFoot #placespin b{font-size:13px}}
+@media(max-width:365px){#roam .row #now{font-size:10px;padding:0 7px}#roam select{width:88px}#roam .seg button{padding:0 7px}#shortcuts{gap:5px}#go button{padding:0 14px}#moves [data-full]{display:none}}
+@media(max-height:525px){#hero{top:55%;left:6vw}#hero h1{font-size:clamp(40px,8vw,62px);margin:.06em 0}#heroFoot{display:none}#hero .kicker{display:none}#hero #go{margin-top:16px}#go button{min-height:37px}#shortcuts{margin-top:3px}#home:before{background:linear-gradient(90deg,#020810cd,transparent)}#signature{visibility:visible}
+#pad{bottom:12px!important;left:9px;right:9px}#pad #brake{justify-self:end!important;transform:none!important}#speedPanel{top:63px!important;gap:4px}#mini{width:72px;height:72px}#meter{display:none}#driveNotice{top:64px}
+#tip{display:none}#moves{bottom:10px}#moves .seg button{padding:0 9px;font-size:12px}#roam .top{padding:7px 11px;gap:4px}#player{bottom:0}
+}
+@media(max-width:580px) and (max-height:525px){#speedPanel{top:100px!important}#mini{display:none}#pad{bottom:56px!important}#pad #brake{transform:none}}
+
+
+@media(max-height:525px) and (min-width:581px) {
+ [data-mode-now=drive] #pad{grid-template-columns:46px 46px 1fr 46px 46px;right:14px!important}
+ [data-mode-now=drive] #pad #brake{position:absolute;right:0;bottom:54px;grid-column:5;justify-self:end;transform:none;min-height:40px!important}
+ #moves .seg{width:auto}
+}
+@media(max-height:525px) and (min-width:581px) and (max-width:682px){
+ #moves [data-full]{display:none}#moves .seg button{padding:0 6px}
+}
+@media(max-width:780px){#pad [data-key]{font-size:18px;line-height:1}#roam #now{font-weight:500}}
+#roam [data-key="Space"]{border-color:#ffd3ac8f;background:#352621e0}
+#roam [data-key="Space"].active{background:#ffce9f;color:#1c1713}
+#roam #driveNotice{pointer-events:none}
+#player{flex-wrap:nowrap}
+#msg{justify-items:center;gap:12px;padding:24px}#loadHome{display:none;margin-top:15px;letter-spacing:.05em;min-height:39px}body[data-screen=loading] #loadHome{display:inline-flex}#msg:before{margin-bottom:3px}#msg span{white-space:nowrap}#screenErr form{display:flex;gap:15px;flex-wrap:wrap}#credit{overflow:auto;max-height:84dvh}#credit a{text-decoration:underline}
+</style></head>
+<body><canvas id="view" aria-label="惠州三维城市"></canvas>
+<div id="msg" role="status"><span id="loadingLabel">正在加载</span><button id="loadHome" class="glass">返回首页</button></div><noscript>请启用 JavaScript 后打开惠州漫游。</noscript>
+<main id="home"><img id="coverView" alt="合江楼" src="data:image/webp;base64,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"><img id="heroimage" hidden aria-hidden="true" fetchpriority="high" alt="" onload="if(this.complete &amp;&amp; this.naturalWidth){const visible=document.getElementById('coverView');visible.src=this.currentSrc;visible.alt=this.alt}">
+ <div class="ln top"><div id="signature"><svg viewBox="0 0 36 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18 2V7M7 14L18 7L29 14M11 14V17M25 14V17M5 21L18 15L31 21M10 21V24M26 21V24M3 29L18 22L33 29M10 29V33M26 29V33M2 35Q10 31 18 35T34 35M2 40Q10 36 18 40T34 40"/></svg><span>广东 · 惠城</span></div>
+ <div class="row"><button id="guide">镜头目录</button><button id="about" class="glass">关于</button><button class="circle glass" data-full title="全屏" aria-label="全屏"></button></div></div>
+ <div id="hero"><div class="micro kicker">东江与西枝江交汇处</div><h1>惠州漫游</h1><div id="english">HUIZHOU</div>
+ <div id="go"><button class="primary" id="watch">播放正片<small>01:00</small></button><button class="glass" id="explore">自由漫游</button></div>
+ <div id="shortcuts"><button id="driveNow">惠州大桥驾驶</button><i></i><button id="walkNow">水东街步行</button></div></div>
+ <div class="ln bottom" id="heroFoot"><span class="micro">23°06′ N　114°24′ E</span><button id="source">地图与建筑数据 © OSM · Overture · Shi et al.</button>
+ <div id="placespin"><small id="keycount"></small><b id="keyname"></b><button class="circle" id="prevPlace" aria-label="上一处"></button><button class="circle" id="nextPlace" aria-label="下一处"></button></div></div>
+</main>
+<main id="film"><video id="filmVideo" preload="none" playsinline></video>
+ <div class="ln top" id="filmTop" data-ui><button class="glass" data-home>返回</button><button class="glass" id="filmName" title="选择镜头"></button><button class="glass" id="exploreNow">从这里漫游</button></div>
+ <div id="player" data-ui><button class="circle" id="play" aria-label="播放或暂停"></button><span id="time"></span><input type="range" min="0" max="60" value="0" step=".01" id="progress" aria-label="播放进度">
+ <button class="circle" id="sound" aria-label="声音"></button><button class="circle" aria-label="全屏" data-full></button></div></main>
+<main id="roam">
+ <div class="ln top"><div class="row"><button class="glass" data-home>主页</button><select aria-label="跳转到地标" id="place"></select><span id="now" class="pill"></span><button class="glass" id="openHelp" aria-label="操作说明">?</button></div>
+ <div class="seg" id="lights"><button data-light="day">白天</button><button data-light="sun">黄昏</button><button data-light="night">夜晚</button><button data-light="show">灯光秀</button></div></div>
+ <i id="hud"></i>
+<div id="speedPanel"><canvas id="mini" aria-label="前方道路和车辆" width="360" height="360"></canvas>
+<div id="meter"><b id="gear">D</b><span id="wheel"></span></div><button id="assist" class="glass" aria-pressed="false">弯道辅助 · 关</button></div>
+<div id="driveNotice" hidden aria-live="polite"></div>
+ <div id="moves"><div id="tip"></div><div class="seg"><button data-mode="fly">飞行</button><button data-mode="walk">步行</button><button data-mode="drive">驾驶</button><button id="reset">复位</button><button data-full class="circle" title="全屏"></button></div></div>
+ <div id="pad"><button class="glass" data-key="KeyQ">升</button><button class="glass" data-key="KeyW">↑</button><button class="glass" data-key="KeyE">降</button><button class="glass" data-key="KeyA">←</button><button class="glass" data-key="KeyS">↓</button><button class="glass" data-key="KeyD">→</button><button id="brake" class="glass" data-key="Space">刹车</button></div>
+</main>
+<dialog id="credit"><h2>惠州漫游</h2><p>东江绕过江北，在合江楼下遇见西枝江。这座可以自由探索的惠城，取景于两江交汇处与惠州西湖周边。</p>
+<p>本作以公开地图为基础，按轮廓生成普通建筑，并单独塑造泗洲塔、合江楼、骑楼与江北高楼。部分楼高、桥梁、商铺和夜景为艺术化重构。空中灯光秀为虚拟演出。</p>
+<p>路网、水域与建筑 © <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL），经 OpenFreeMap 提供。建筑 © <a target="_blank" rel="noopener" href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a>、<a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.8174931">Qian Shi et al.</a>（CC BY 4.0）。远山使用 AWS Terrain Tiles。三维引擎为 Three.js。</p>
+<p>天空和表面纹理取自 <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven</a>，按 CC0 使用。短片使用 Blender 离线渲染，自由漫游使用 WebGL 2 实时绘制。驾驶体验采用惠州大桥轴线，两端弯道为方便循环试驾而设计。</p>
+<p><a href="./scene/map.json" download="huizhou-map.json">派生地图数据</a> 按 <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> 分享。建筑轮廓经过裁切、简化和高度估算。<a href="https://github.com/xiaoheikejiliu/huizhou-roam" target="_blank" rel="noopener">查看完整署名</a></p><p>原创配乐 · 普通话合成旁白　<br>创作参考 <a href="https://x.com/servasyy_ai/status/2125581736159690853" rel="noopener" target="_blank">@servasyy_ai 的曼哈顿漫游</a></p>
+<form method="dialog"><button class="primary">关闭</button></form></dialog>
+<dialog id="chapters"><form method="dialog"><h2>镜头目录</h2><button class="glass">关闭</button></form><div id="sections"></div></dialog>
+<dialog id="help"><h2>漫游指南</h2><p>飞行　拖动环视，W A S D 移动，Q 上升，E 下降。按住 Shift 加速，滚轮调整视角。</p>
+<p>步行　进入水东街。W A S D 移动，拖动环视，Shift 快走。触屏可同时按方向键和拖动画面。</p>
+<p>驾驶　W 加速，S 减速，停稳后继续按 S 倒车。A 和 D 控制方向，松开方向键前轮会回正。空格刹车，R 复位。撞上护栏后可反向倒出。</p>
+<p>弯道辅助　按 H 切换。开启后按住 W 可沿车道过弯并跟车减速。手动转向优先。路线为约两公里的桥上模拟环道。</p>
+<p>1 飞行　2 步行　3 驾驶　Esc 返回首页</p><form method="dialog"><button class="primary">继续漫游</button></form></dialog>
+<dialog id="screenErr"><h2>无法打开三维画面</h2><p><span id="errCause">暂时无法加载三维场景。</span>您仍可观看短片。</p><form method="dialog"><button id="refresh" type="button" class="primary">刷新重试</button><button class="glass">返回首页</button></form></dialog>
+<dialog id="filmError"><h2>短片加载失败</h2><p>请检查网络连接，或改用支持 H.264 的浏览器。三维漫游可以单独打开。</p><form method="dialog"><button class="primary">返回首页</button></form></dialog>
+
+<script type="module" onerror="tryAgain()" src="./scripts/tour-W23E5ZB7.js"></script>
+</body></html>
